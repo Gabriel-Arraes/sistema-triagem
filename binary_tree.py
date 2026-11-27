@@ -1,3 +1,6 @@
+from patient import Patient
+
+
 class Node: 
     def __init__(self, data):
         self.data = data
@@ -20,7 +23,7 @@ class BinaryTree:
         self.insertRecursive(self.root, newNode)
     
     def insertRecursive(self, currentNode, newNode):
-        if newNode.data < currentNode.data:
+        if newNode.data.cpf < currentNode.data.cpf:
             if currentNode.left is None:
                 currentNode.left = newNode
             else:
@@ -35,12 +38,35 @@ class BinaryTree:
     
     def isEmpty(self):
         return self.root == None
+
+    def search(self,cpf):
+        return self.searchRecursive(self.root, cpf )
+
+    def searchRecursive(self, currentNode, cpf):
+        if currentNode is None:
+            return None
         
+        elif cpf == currentNode.data.cpf:
+            return currentNode.data
+                
+        elif cpf < currentNode.data.cpf:
+            return self.searchRecursive(currentNode.left, cpf)
+        
+        else:
+            return self.searchRecursive(currentNode.right, cpf)
+          
+            
 
-tree = BinaryTree()
-tree.insert(1)
-tree.insert(3)
-
-print(tree.root.data)
-print(tree.root.right.data)
+        
+if __name__ == "__main__":
+    tree = BinaryTree()
+    p1 = Patient("222","Gabriel Arraes", 21, "94992376341")
+    p2 = Patient("333", "Gustavo Cardoso", 21, "6398435873")
+    p3 = Patient("111", "Gustavo Lima", 20, "63991539139")
+    tree.insert(p1)
+    tree.insert(p2)
+    tree.insert(p3)
+    print(tree.search("333").name)
+    print(tree.search("111").name)
+    print(tree.search("999"))
 
