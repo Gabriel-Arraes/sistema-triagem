@@ -53,6 +53,38 @@ class BinaryTree:
         
         else:
             return self.searchRecursive(currentNode.right, cpf)
+    
+    def findMin(self, node):
+        current = node
+        while current.left is not None:
+            current = current.left
+        return current.data
+    
+    def remove(self, cpf):
+        self.root = self.removeRecursive(self.root, cpf)
+    
+    def removeRecursive(self, currentNode, cpf):
+        if currentNode is None:
+            return currentNode
+        
+        if cpf < currentNode.data.cpf:
+            currentNode.left = self.removeRecursive(currentNode.left, cpf)
+        
+        elif cpf > currentNode.data.cpf:
+            currentNode.right = self.removeRecursive(currentNode.right, cpf)
+        
+        else:
+            if currentNode.left is None:
+                return currentNode.right
+            
+            elif currentNode.right is None:
+                return currentNode.left
+            
+            minValue = self.findMin(currentNode.right)
+            currentNode.data = minValue
+            currentNode.right = self.removeRecursive(currentNode.right, minValue.cpf)
+        
+        return currentNode
           
             
 

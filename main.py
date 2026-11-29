@@ -1,5 +1,3 @@
-from secrets import choice
-
 from binary_tree import BinaryTree
 from patient import Patient
 
@@ -73,6 +71,21 @@ def view_patient(tree):
     print(f"Triagem: {patient.weight}kg, {patient.height}m, {patient.bloodPressure}, {patient.temperature}°C, {patient.symptoms}")
     print(f"Consulta Médica: {patient.diagnosis}, {patient.prescription}")
 
+def discharge_patient(tree):
+    print("\n --DAR ALTA-- ")
+    cpf = input("CPF do paciente: ").strip()
+    
+    patient = tree.search(cpf)
+    
+    if patient is None:
+        print("Erro: paciente não encontrado.")
+        return
+    
+    tree.remove(cpf)
+    print(f"Paciente {patient.name} removido do sistema com sucesso")
+
+
+
 
 def main():
     tree = BinaryTree()
@@ -83,8 +96,8 @@ def main():
         print("2. Pré-Consulta (Triagem)")
         print("3. Consulta Médica")
         print("4. Consultar Prontuário")
-        print("5. Sair")
-        
+        print("5. Dar Alta (Remover Paciente)")
+        print("6. Sair")
         option = input("Escolha uma opção: ").strip()
         
         if option == "1":
@@ -96,6 +109,8 @@ def main():
         elif option == "4":
             view_patient(tree)
         elif option  == "5":
+            discharge_patient(tree)
+        elif option == "6":
             print("Saindo do sistema...")
             break
         else:
