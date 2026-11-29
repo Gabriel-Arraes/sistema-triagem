@@ -9,6 +9,9 @@ class Patient:
       self.bloodPressure = bloodPressure
       self.temperature = temperature
       self.symptoms = symptoms
+      self.anamnesis = anamnesis
+      self.diagnosis = diagnosis
+      self.prescription = prescription
 
 
 
